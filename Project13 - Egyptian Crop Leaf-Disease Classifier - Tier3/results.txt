@@ -1,0 +1,15 @@
+Train 180 | test 60 | accuracy 96.67%
+Rows = actual, columns = predicted
+[[19  1  0]
+ [ 0 19  1]
+ [ 0  0 20]]
+              precision    recall  f1-score   support
+
+Early_blight     1.0000    0.9500    0.9744        20
+ Late_blight     0.9500    0.9500    0.9500        20
+     healthy     0.9524    1.0000    0.9756        20
+
+    accuracy                         0.9667        60
+   macro avg     0.9675    0.9667    0.9667        60
+weighted avg     0.9675    0.9667    0.9667        60
+Color/texture kNN 91.67%, CNN minus baseline +5.00 percentage points

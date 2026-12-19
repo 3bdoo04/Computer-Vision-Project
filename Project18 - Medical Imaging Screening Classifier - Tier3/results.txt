@@ -1,0 +1,12 @@
+Train 4708 | test 624 | accuracy 91.67%
+Rows = actual, columns = predicted
+[[185  49]
+ [  3 387]]
+              precision    recall  f1-score   support
+
+      Normal     0.9840    0.7906    0.8768       234
+   Pneumonia     0.8876    0.9923    0.9370       390
+
+    accuracy                         0.9167       624
+   macro avg     0.9358    0.8915    0.9069       624
+weighted avg     0.9238    0.9167    0.9144       624
