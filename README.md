@@ -19,7 +19,7 @@ Twelve computer vision projects for CSE381 at MSA University explore how to reco
 | 3 | [14 · Arabic OCR Character Classifier](Project14%20-%20Arabic%20OCR%20Character%20Classifier%20-%20Tier3/) | 85.36% accuracy on all 3,360 AHCD test characters. |
 | 3 | [18 · Medical Imaging Screening Classifier](Project18%20-%20Medical%20Imaging%20Screening%20Classifier%20-%20Tier3/) | 91.67% accuracy on 624 images, with pneumonia precision 88.76% and recall 99.23%. |
 | 4 | [19 · Circuit Board Defect Inspector](Project19%20-%20Circuit%20Board%20Defect%20Inspector%20-%20Tier4/) | Detected all 3 planted changes on a synthetic board, with 0 alerts on the unchanged control. |
-| 4 | [20 · Macro Focus Stacker](Project20%20-%20Macro%20Focus%20Stacker%20-%20Tier4/) | On a simulated focus bracket, PSNR rose from 27.67 dB for the best aligned input to 49.33 dB for the composite. |
+| 4 | [20 · Macro Focus Stacker](Project20%20-%20Macro%20Focus%20Stacker%20-%20Tier4/) | On a simulated focus bracket, PSNR rose from 27.67 dB for the best aligned input to 49.34 dB for the composite. |
 
 Projects 19 and 20 are original Tier 4 extensions beyond the 18 catalog briefs. They apply feature matching, homographies and multiscale fusion to inspection and close-up photography.
 

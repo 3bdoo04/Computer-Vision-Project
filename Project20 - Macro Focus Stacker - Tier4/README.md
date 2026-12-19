@@ -8,7 +8,7 @@ Close-up lenses often leave only a narrow band of the subject in focus. This sta
 
 ## Result
 
-On a simulated focus bracket, PSNR rose from 27.67 dB for the best aligned input to 49.33 dB for the composite.
+On a simulated focus bracket, PSNR rose from 27.67 dB for the best aligned input to 49.34 dB for the composite.
 
 ## How to run
 
