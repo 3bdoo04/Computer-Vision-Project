@@ -1,6 +1,8 @@
 """Run from the repository root with python -m unittest -v."""
 
+import csv
 import importlib.util
+import json
 import subprocess
 import sys
 import unittest
@@ -139,3 +141,78 @@ class PortfolioTests(unittest.TestCase):
         output = demo(18)
         self.assertIn("Normal2.png -> Normal", output)
         self.assertIn("Pneumonia.png -> Pneumonia", output)
+
+    def test_grading_and_item_analysis(self):
+        demo(5)
+        project = folder(5)
+        expected = json.loads((project / "images/expected.json").read_text())
+        key = (project / "key.txt").read_text().strip()
+        with (project / "output/scores.csv").open() as file:
+            rows = list(csv.DictReader(file))
+        self.assertEqual(len(rows), 12)
+        for row, name in zip(rows, sorted(expected)):
+            answers = expected[name]
+            self.assertEqual([row[f"Q{i}"] for i in range(1, 11)], answers)
+            self.assertEqual(int(row["review"]), answers.count("review"))
+            self.assertEqual(
+                int(row["score"]), sum(a == b for a, b in zip(answers, key))
+            )
+        with (project / "output/items.csv").open() as file:
+            items = list(csv.DictReader(file))
+        self.assertEqual(len(items), 10)
+        for i, row in enumerate(items):
+            fraction = np.mean([a[i] == key[i] for a in expected.values()])
+            self.assertAlmostEqual(float(row["facility"]), fraction, places=4)
+
+    def test_blank_and_invalid_forms(self):
+        grader = module(5, "grader")
+        template = image(5, "images/template.png")
+        answers, _ = grader.grade(template, "ABCDABCDAB")
+        self.assertEqual(answers, ["blank"] * 10)
+        with self.assertRaises(ValueError):
+            grader.grade(template, "A")
+        template[:70, :70] = 255
+        with self.assertRaises(ValueError):
+            grader.grade(template, "ABCDABCDAB")
+
+    def test_board_localization(self):
+        demo(19)
+        project = folder(19)
+        truth = json.loads((project / "images/faults.json").read_text())
+        found = json.loads((project / "output/regions.json").read_text())
+        self.assertEqual(len(found), len(truth))
+        for (x, y, w, h), (a, b, c, d) in zip(sorted(truth), sorted(found)):
+            intersection = max(0, min(x + w, a + c) - max(x, a)) * max(
+                0, min(y + h, b + d) - max(y, b)
+            )
+            self.assertGreater(intersection / (w * h + c * d - intersection), 0.8)
+
+    def test_board_control(self):
+        inspector = module(19, "inspection")
+        reference = image(19, "images/reference.png")
+        _, _, regions, _ = inspector.inspect(reference, image(19, "images/control.jpg"))
+        self.assertEqual(regions, [])
+        with self.assertRaises(ValueError):
+            inspector.inspect(reference, np.zeros_like(reference))
+
+    def test_focus_reconstruction(self):
+        demo(20)
+        stack = module(20, "stack")
+        images = [image(20, f"images/focus{i}.png") for i in (1, 2, 3)]
+        frames, offsets = stack.align(images)
+        np.testing.assert_allclose(offsets, [[-3, 2], [0, 0], [3, -2]], atol=0.25)
+        ref = image(20, "images/reference.png")
+        result = image(20, "output/stack.png")
+        score = cv.PSNR(ref[6:-6, 6:-6], result[6:-6, 6:-6])
+        best = max(cv.PSNR(ref[6:-6, 6:-6], im[6:-6, 6:-6]) for im in frames)
+        self.assertGreater(score, best + 10)
+
+    def test_focus_input_validation(self):
+        stack = module(20, "stack")
+        im = image(20, "images/focus1.png")[:231, :307]
+        with self.assertRaises(ValueError):
+            stack.align([im])
+        with self.assertRaises(ValueError):
+            stack.align([im, im[:-1]])
+        result, _ = stack.fuse([im, im])
+        np.testing.assert_allclose(result, im, atol=1)
