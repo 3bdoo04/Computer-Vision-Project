@@ -15,8 +15,8 @@ On a simulated focus bracket, PSNR rose from 27.67 dB for the best aligned input
 Use an activated Python 3.12 virtual environment. Keep the shared `portfolio/` display utilities in the repository root.
 
 ```bash
-git clone --single-branch --branch main https://github.com/Omar7Mora/CV-Abdelrahman.git
-cd "CV-Abdelrahman/Project20 - Macro Focus Stacker - Tier4"
+git clone --single-branch --branch main https://github.com/3bdoo04/Computer-Vision-Project.git
+cd "Computer-Vision-Project/Project20 - Macro Focus Stacker - Tier4"
 python -m pip install -r requirements.txt
 python main.py
 ```

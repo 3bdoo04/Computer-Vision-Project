@@ -15,8 +15,8 @@ The range of background brightness fell from 122 to 3 gray levels on the example
 Use Python 3.12 in a fresh virtual environment. Keep the repository intact for the shared `portfolio` utilities.
 
 ```bash
-git clone --single-branch --branch main https://github.com/Omar7Mora/CV-Abdelrahman.git
-cd "CV-Abdelrahman/Project9 - Pilgrim ID & Luggage-Tag Rectifier - Tier2"
+git clone --single-branch --branch main https://github.com/3bdoo04/Computer-Vision-Project.git
+cd "Computer-Vision-Project/Project9 - Pilgrim ID & Luggage-Tag Rectifier - Tier2"
 python -m pip install -r requirements.txt
 python main.py
 ```

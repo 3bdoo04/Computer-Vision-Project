@@ -15,8 +15,8 @@ This educational experiment measures how well a frozen MobileNetV2 and a class-b
 Use Python 3.12 in a fresh virtual environment. Keep the repository intact for the shared `portfolio` utilities.
 
 ```bash
-git clone --single-branch --branch main https://github.com/Omar7Mora/CV-Abdelrahman.git
-cd "CV-Abdelrahman/Project18 - Medical Imaging Screening Classifier - Tier3"
+git clone --single-branch --branch main https://github.com/3bdoo04/Computer-Vision-Project.git
+cd "Computer-Vision-Project/Project18 - Medical Imaging Screening Classifier - Tier3"
 python -m pip install -r requirements.txt
 python main.py
 ```

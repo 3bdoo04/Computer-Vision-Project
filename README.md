@@ -30,8 +30,8 @@ The first two tiers use controlled examples. The worksheet, coins, answer sheets
 Start with an activated Python 3.12 virtual environment. The full dependency list was tested on Linux x86-64. For a smaller install, follow one project’s README instead.
 
 ```bash
-git clone --single-branch --branch main https://github.com/Omar7Mora/CV-Abdelrahman.git
-cd CV-Abdelrahman
+git clone --single-branch --branch main https://github.com/3bdoo04/Computer-Vision-Project.git
+cd Computer-Vision-Project
 python -m pip install -r requirements.txt
 python -m unittest -v
 ```

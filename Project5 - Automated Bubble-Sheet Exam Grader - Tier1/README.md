@@ -15,8 +15,8 @@ All 120 responses on 12 simulated sheets matched the expected labels, including 
 Use an activated Python 3.12 virtual environment. Keep the shared `portfolio/` display utilities in the repository root.
 
 ```bash
-git clone --single-branch --branch main https://github.com/Omar7Mora/CV-Abdelrahman.git
-cd "CV-Abdelrahman/Project5 - Automated Bubble-Sheet Exam Grader - Tier1"
+git clone --single-branch --branch main https://github.com/3bdoo04/Computer-Vision-Project.git
+cd "Computer-Vision-Project/Project5 - Automated Bubble-Sheet Exam Grader - Tier1"
 python -m pip install -r requirements.txt
 python main.py
 ```

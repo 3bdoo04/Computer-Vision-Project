@@ -15,8 +15,8 @@ Three 16-bit RGGB examples render through five selectable views, including the s
 Use Python 3.12 in a fresh virtual environment. Keep the repository intact for the shared `portfolio` utilities.
 
 ```bash
-git clone --single-branch --branch main https://github.com/Omar7Mora/CV-Abdelrahman.git
-cd "CV-Abdelrahman/Project11 - Build-Your-Own-ISP Demo - Tier2"
+git clone --single-branch --branch main https://github.com/3bdoo04/Computer-Vision-Project.git
+cd "Computer-Vision-Project/Project11 - Build-Your-Own-ISP Demo - Tier2"
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
